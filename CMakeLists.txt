@@ -58,16 +58,6 @@ set(DMOD_DIR ${dmod_SOURCE_DIR} CACHE PATH "DMOD source directory")
 include(${DMOD_DIR}/paths.cmake)
 dmod_setup_external_module()
 
-# ======================================================================
-#               Fetch DMOD File System Interface
-# ======================================================================
-FetchContent_Declare(
-    dmfsi
-    GIT_REPOSITORY
-    https://github.com/choco-technologies/dmfsi.git
-    GIT_TAG        master
-)
-FetchContent_MakeAvailable(dmfsi)
 
 # ======================================================================
 #               DMFFS Module Configuration
@@ -100,8 +90,7 @@ target_include_directories(${DMOD_MODULE_NAME} PRIVATE
     ${dmlist_SOURCE_DIR}/include
 )
 
-# Link to DMFSI interface
-target_link_libraries(${DMOD_MODULE_NAME} 
-    dmfsi_if
-    )
+# The interface of the file systems (dmfsi): its headers from its package, with its own version in the signatures of the DIF (the sources
+# of dmfsi built here would get the version of this module from the command line of the build, and the firmware would refuse it)
+dmod_link_modules(${DMOD_MODULE_NAME} dmfsi)
 
